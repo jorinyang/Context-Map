@@ -1,0 +1,55 @@
+{
+  "name": "dsh-synapse-context",
+  "version": "0.0.1",
+  "description": "A companion to dsh-synapse: whole conversations aggregated one card each, merged into a single context brief.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "turns.js",
+    "session-bodies.js",
+    "client.js",
+    "app.js",
+    "styles.css",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node --check index.js && node --check turns.js && node --check session-bodies.js && node --check client.js && node --check app.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-workspace-controller",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ],
+      "immediately": true
+    }
+  },
+  "author": "jorinyang",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jorinyang/Context-Map.git"
+  },
+  "homepage": "https://github.com/jorinyang/Context-Map#readme",
+  "bugs": {
+    "url": "https://github.com/jorinyang/Context-Map/issues"
+  }
+}

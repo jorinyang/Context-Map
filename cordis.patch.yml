@@ -1,0 +1,8 @@
+# dsh-synapse-context is a companion to dsh-synapse: it reuses the same DSH Web
+# server and keeps its own data file, so the two plugins stay independent.
+- insert:
+    - id: synapse-context
+      name: dsh-synapse-context
+      config:
+        # A profile can override this path in its own cordis.patch.yml.
+        dataFile: !!js dshHomePath('synapse-context/context.json')
